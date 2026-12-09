@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRUTH OR DERE — Chaotic Anime Party Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Exploding Kittens x Anime Pop)
+       ========================================================================== */
+    :root {
+      --bg-navy: #0c0d1d;
+      --bg-navy-elevated: #151730;
+      --bg-card: #fffdf7;
+      --bg-card-tint: #fff3d6;
+      --ink-dark: #111322;
+      --ink-muted: #555978;
+      --ink-light: #f8f9ff;
+      --ink-soft-light: #b6bcdb;
+
+      --coral: #ff3b6b;
+      --coral-dark: #c91d49;
+      --cyan: #00e5ff;
+      --cyan-dark: #009cb3;
+      --amber: #ffd000;
+      --amber-dark: #c79a00;
+      --violet: #9d4edd;
+      --violet-dark: #6923a8;
+      --mint: #00f59b;
+      --mint-dark: #00a86b;
+
+      --border-thick: 3.5px solid var(--ink-dark);
+      --border-card: 4px solid var(--ink-dark);
+      --shadow-hard: 6px 6px 0px var(--ink-dark);
+      --shadow-hard-sm: 4px 4px 0px var(--ink-dark);
+      --shadow-hard-lg: 9px 9px 0px var(--ink-dark);
+      --shadow-cyan: 6px 6px 0px var(--cyan);
+      --shadow-coral: 6px 6px 0px var(--coral);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --font-display: 'Bangers', Impact, cursive, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    /* ==========================================================================
+       BASE & HALFTONE PARTY BACKDROP
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-navy);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-image:
+        radial-gradient(rgba(0, 229, 255, 0.14) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 59, 107, 0.13) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 18% 12%, rgba(255, 59, 107, 0.22), transparent 42%),
+        radial-gradient(circle at 84% 20%, rgba(0, 229, 255, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 95%, rgba(157, 78, 221, 0.2), transparent 50%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+      background-position: 0 0, 14px 14px, 0 0, 0 0, 0 0;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 24px 24px 72px;
+      }
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & BADGES
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-word-truth {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      color: var(--ink-dark);
+      background: var(--amber);
+      padding: 4px 14px 2px;
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(-2.5deg);
+      display: inline-block;
+    }
+
+    .brand-word-or {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      color: var(--ink-light);
+      padding: 0 2px;
+      text-shadow: 3px 3px 0 var(--ink-dark);
+    }
+
+    .brand-word-dere {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      color: var(--ink-light);
+      background: var(--coral);
+      padding: 4px 14px 2px;
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hard-sm);
+      transform: rotate(2.5deg);
+      display: inline-block;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid var(--ink-dark);
+      box-shadow: 2px 2px 0 var(--ink-dark);
+      background: var(--cyan);
+      color: var(--ink-dark);
+    }
+
+    .tag-pill--coral { background: var(--coral); color: var(--ink-light); }
+    .tag-pill--amber { background: var(--amber); color: var(--ink-dark); }
+    .tag-pill--violet { background: var(--violet); color: var(--ink-light); }
+    .tag-pill--mint { background: var(--mint); color: var(--ink-dark); }
+
+    /* ==========================================================================
+       CHUNKY POP BUTTONS
+       ========================================================================== */
+    .btn {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      border: var(--border-thick);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-hard-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      background: var(--bg-card);
+      transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 110ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink-dark);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 2px 2px 0 var(--ink-dark);
+    }
+
+    .btn--sm {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+      border-width: 3px;
+    }
+
+    .btn--lg {
+      padding: 16px 24px;
+      font-size: 1.08rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .btn--coral {
+      background: var(--coral);
+      color: var(--ink-light);
+    }
+
+    .btn--cyan {
+      background: var(--cyan);
+      color: var(--ink-dark);
+    }
+
+    .btn--amber {
+      background: var(--amber);
+      color: var(--ink-dark);
+    }
+
+    .btn--violet {
+      background: var(--violet);
+      color: var(--ink-light);
+    }
+
+    .btn--mint {
+      background: var(--mint);
+      color: var(--ink-dark);
+    }
+
+    .btn--ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink-light);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 3px 3px 0 var(--ink-dark);
+    }
+
+    .btn--ghost-dark:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 5px 5px 0 var(--ink-dark);
+    }
+
+    /* ==========================================================================
+       TOP BAR & NAVIGATION
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       PANELS & CARDS
+       ========================================================================== */
+    .panel {
+      background: var(--bg-navy-elevated);
+      border: var(--border-thick);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .panel {
+        padding: 26px;
+      }
+    }
+
+    .pop-card {
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      border: var(--border-card);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-hard-lg);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .pop-card {
+        padding: 28px;
+      }
+    }
+
+    .pop-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(17, 19, 34, 0.055) 1.2px, transparent 1.2px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .pop-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       SETUP SCREEN LAYOUT
+       ========================================================================== */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .setup-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .mode-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-btn {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--ink-dark);
+      background: #1f2244;
+      color: var(--ink-light);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink-dark);
+      transition: transform 110ms ease, background 140ms ease, color 140ms ease;
+      text-align: center;
+    }
+
+    .mode-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .mode-btn.is-active {
+      background: var(--cyan);
+      color: var(--ink-dark);
+      box-shadow: 4px 4px 0 var(--ink-dark);
+    }
+
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .player-badge-num {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 2.5px solid var(--ink-dark);
+      background: var(--amber);
+      color: var(--ink-dark);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 var(--ink-dark);
+    }
+
+    .input-pop {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--ink-dark);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 3px 3px 0 var(--ink-dark);
+      outline: none;
+    }
+
+    .input-pop:focus {
+      border-color: var(--cyan);
+      box-shadow: 4px 4px 0 var(--cyan);
+    }
+
+    textarea.input-pop {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    select.input-pop {
+      cursor: pointer;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--ink-dark);
+      background: #1f2244;
+      box-shadow: 3px 3px 0 var(--ink-dark);
+      margin-top: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #3a3f6e;
+      border: 3px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      transition: 0.16s ease;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--ink-dark);
+      border-radius: 50%;
+      transition: 0.16s ease;
+    }
+
+    .switch input:checked + .switch-slider {
+      background-color: var(--mint);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(26px);
+    }
+
+    /* ==========================================================================
+       SCOREBOARD & HUD
+       ========================================================================== */
+    .hud-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-navy-elevated);
+      border: var(--border-thick);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .scoreboard-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid var(--ink-dark);
+      background: #23274d;
+      color: var(--ink-light);
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink-dark);
+    }
+
+    .score-chip.is-active {
+      background: var(--amber);
+      color: var(--ink-dark);
+      transform: translateY(-2px);
+      box-shadow: 3px 4px 0 var(--ink-dark);
+    }
+
+    .score-chip__pts {
+      font-family: var(--font-mono);
+      background: var(--ink-dark);
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+    }
+
+    /* ==========================================================================
+       BIG CHOICE ARENA (TRUTH VS DERE)
+       ========================================================================== */
+    .choice-arena {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .choice-arena {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+    }
+
+    .big-choice-card {
+      text-align: left;
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      border: var(--border-card);
+      box-shadow: var(--shadow-hard-lg);
+      cursor: pointer;
+      transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .big-choice-card:hover {
+      transform: translate(-4px, -4px) rotate(-0.6deg);
+      box-shadow: 12px 12px 0 var(--ink-dark);
+    }
+
+    .big-choice-card:active {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0 var(--ink-dark);
+    }
+
+    .big-choice-card--truth {
+      background: linear-gradient(155deg, #ffe24a 0%, #ffaa00 100%);
+      color: var(--ink-dark);
+    }
+
+    .big-choice-card--dere {
+      background: linear-gradient(155deg, #ff4d79 0%, #c7164b 100%);
+      color: var(--ink-light);
+    }
+
+    .big-choice-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+      margin: 10px 0;
+    }
+
+    .big-choice-card--dere .big-choice-title {
+      text-shadow: 3px 3px 0 var(--ink-dark);
+    }
+
+    /* ==========================================================================
+       ACTIVE CARD STAGE & ANIMATIONS
+       ========================================================================== */
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.95) rotate(-1.5deg);
+      }
+      70% {
+        transform: translateY(-4px) scale(1.01) rotate(0.4deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes chaosFlash {
+      0% { transform: scale(0.92) rotate(-3deg); }
+      50% { transform: scale(1.03) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .card-enter {
+      animation: cardPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .chaos-pop {
+      animation: chaosFlash 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .archetype-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 4px 4px 0 var(--ink-dark);
+      margin-bottom: 16px;
+    }
+
+    .archetype-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .quote-bubble {
+      background: var(--bg-card-tint);
+      border: 3px dashed var(--ink-dark);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 16px;
+    }
+
+    .prompt-box {
+      background: #ffffff;
+      border: 3.5px solid var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: 4px 4px 0 var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .prompt-text {
+      font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--ink-dark);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       TIMER WIDGET
+       ========================================================================== */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--ink-dark);
+      background: var(--bg-navy);
+      color: var(--ink-light);
+      margin-bottom: 18px;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .timer-readout.is-urgent {
+      color: var(--coral);
+    }
+
+    /* ==========================================================================
+       CHAOS / ACTION CARDS DOCK
+       ========================================================================== */
+    .chaos-dock {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--ink-dark);
+      background: #171936;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .chaos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .chaos-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .chaos-card-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--ink-dark);
+      background: var(--bg-card);
+      color: var(--ink-dark);
+      box-shadow: 3px 3px 0 var(--ink-dark);
+      cursor: pointer;
+      transition: transform 110ms ease, box-shadow 110ms ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .chaos-card-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink-dark);
+      background: var(--amber);
+    }
+
+    .chaos-card-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .chaos-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .chaos-card-desc {
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       RESOLUTION BAR
+       ========================================================================== */
+    .resolution-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 3px dashed rgba(17, 19, 34, 0.2);
+    }
+
+    .resolution-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       MODAL / DRAWER FOR CUSTOM CARDS & RULES
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 16, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-navy-elevated);
+      border: var(--border-thick);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-hard-lg);
+      padding: 22px;
+      color: var(--ink-light);
+      animation: cardPopIn 220ms ease-out both;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--amber);
+      color: var(--ink-dark);
+      border: 3px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-hard-sm);
+      z-index: 150;
+      opacity: 0;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.is-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .muted-note {
+      color: var(--ink-soft-light);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .dark-note {
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .vibe-chip {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--ink-dark);
+      background: #ffffff;
+      color: var(--ink-dark);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-logo" id="logoHomeBtn" title="Back to Setup">
+        <span class="brand-word-truth">TRUTH</span>
+        <span class="brand-word-or">OR</span>
+        <span class="brand-word-dere">DERE</span>
+      </div>
+
+      <div class="top-bar-actions">
+        <button class="btn btn--sm btn--cyan" id="openCustomModalBtn" type="button">
+          + Custom Card
+        </button>
+        <button class="btn btn--sm btn--ghost-dark" id="openRulesModalBtn" type="button">
+          How to Play
+        </button>
+        <button class="btn btn--sm btn--ghost-dark" id="setupScreenBtn" type="button">
+          Setup
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SCREEN 1: SETUP & PLAYER ROSTER
+         ====================================================================== -->
+    <section id="setupScreen" class="setup-grid">
+      <div class="panel">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+          <span class="tag-pill tag-pill--coral">Exploding Kittens Energy</span>
+          <span class="tag-pill tag-pill--amber">Pass &amp; Play / Solo</span>
+        </div>
+
+        <h1 class="display-title" style="font-size: clamp(2rem, 4.5vw, 2.9rem); margin: 0 0 8px;">
+          Pick Your Lineup &amp; Cause Chaos
+        </h1>
+        <p class="muted-note" style="margin: 0 0 18px;">
+          Choose <strong>Truth</strong> to answer straight-up with zero character shield, or <strong>Dere</strong> to draw an archetype + scenario and commit hard without breaking character.
+        </p>
+
+        <div class="mode-pills" role="group" aria-label="Game Mode">
+          <button class="mode-btn is-active" data-mode="party" type="button">
+            Party Roster (2+)
+          </button>
+          <button class="mode-btn" data-mode="duo" type="button">
+            Duo Face-Off
+          </button>
+          <button class="mode-btn" data-mode="solo" type="button">
+            Solo Practice
+          </button>
+        </div>
+
+        <div id="playerRosterContainer">
+          <div class="player-list" id="playerList"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button class="btn btn--sm btn--amber" id="addPlayerBtn" type="button">
+              + Add Player
+            </button>
+            <button class="btn btn--sm btn--ghost-dark" id="shuffleNamesBtn" type="button">
+              Randomize Names
+            </button>
+          </div>
+        </div>
+
+        <div class="toggle-box">
+          <div>
+            <div style="font-weight: 800; font-size: 0.96rem;">Chaos / Action Cards</div>
+            <div class="muted-note" style="font-size: 0.8rem;">
+              Enable <strong>Switch-Up</strong>, <strong>Pass the Dere</strong>, <strong>No Filter</strong> &amp; <strong>Double Down</strong>.
+            </div>
+          </div>
+          <label class="switch" aria-label="Toggle Chaos Cards">
+            <input type="checkbox" id="chaosToggleInput" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-box">
+          <div>
+            <div style="font-weight: 800; font-size: 0.96rem;">Dere Timer Length</div>
+            <div class="muted-note" style="font-size: 0.8rem;">
+              Countdown pressure for staying in character.
+            </div>
+          </div>
+          <select id="timerSecondsSelect" class="input-pop" style="width: auto; padding: 8px 12px; font-size: 0.86rem;">
+            <option value="20">20 sec (Fast)</option>
+            <option value="30" selected>30 sec (Classic)</option>
+            <option value="45">45 sec (Dramatic)</option>
+            <option value="60">60 sec (Monologue)</option>
+          </select>
+        </div>
+
+        <button class="btn btn--lg btn--coral" id="startGameBtn" type="button" style="width: 100%; margin-top: 20px;">
+          START THE CHAOS →
+        </button>
+      </div>
+
+      <!-- Right Column: Archetype Preview Deck -->
+      <div class="panel">
+        <span class="tag-pill tag-pill--violet" style="margin-bottom: 12px;">Archetype Deck Preview</span>
+        <h2 class="display-title" style="font-size: 1.85rem; margin: 0 0 8px;">
+          8 Dere Personalities Ready
+        </h2>
+        <p class="muted-note" style="margin: 0 0 14px;">
+          Every Dere draw pairs a personality card with a high-tension scenario prompt.
+        </p>
+
+        <div id="archetypePreviewList" style="display: flex; flex-direction: column; gap: 10px; max-height: 450px; overflow-y: auto; padding-right: 4px;"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: MAIN GAME ARENA
+         ====================================================================== -->
+    <section id="gameScreen" style="display: none;">
+      <!-- HUD & Scoreboard -->
+      <div class="hud-strip">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+          <span class="tag-pill tag-pill--mint" id="roundCounterBadge">ROUND 1</span>
+          <span style="font-weight: 800; font-size: 1.02rem;">
+            Spotlight: <span id="activePlayerLabel" style="color: var(--amber);">Player 1</span>
+          </span>
+        </div>
+
+        <div class="scoreboard-chips" id="scoreboardChips"></div>
+      </div>
+
+      <!-- Step A: Choose TRUTH or DERE -->
+      <div id="choiceStage">
+        <div style="text-align: center; margin-bottom: 14px;">
+          <span class="tag-pill" style="margin-bottom: 8px;">Your Move</span>
+          <h2 class="display-title" style="font-size: clamp(2rem, 5vw, 3rem); margin: 0;">
+            <span id="choicePlayerName">Player 1</span> — Truth or Dere?
+          </h2>
+        </div>
+
+        <div class="choice-arena">
+          <button class="big-choice-card big-choice-card--truth" id="pickTruthBtn" type="button">
+            <div>
+              <span class="tag-pill" style="background: var(--ink-dark); color: var(--amber);">No Character Shield</span>
+              <div class="big-choice-title">TRUTH</div>
+              <p style="font-weight: 700; font-size: 0.96rem; margin: 0; line-height: 1.38;">
+                Answer a spicy, honest, or mildly embarrassing question straight up. No hiding behind an act!
+              </p>
+            </div>
+            <div style="margin-top: 16px; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+              +2 Pts if answered honestly →
+            </div>
+          </button>
+
+          <button class="big-choice-card big-choice-card--dere" id="pickDereBtn" type="button">
+            <div>
+              <span class="tag-pill" style="background: var(--cyan); color: var(--ink-dark);">Full Persona Mode</span>
+              <div class="big-choice-title">DERE</div>
+              <p style="font-weight: 700; font-size: 0.96rem; margin: 0; line-height: 1.38;">
+                Draw a Dere archetype + scenario prompt and act it out without breaking character.
+              </p>
+            </div>
+            <div style="margin-top: 16px; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
+              +2 Pts if you nail the vibe →
+            </div>
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <span class="muted-note" style="font-size: 0.8rem;">
+            Shortcuts: Press <kbd style="background:#23274d;padding:2px 6px;border-radius:6px;border:1px solid #555;">T</kbd> for Truth or <kbd style="background:#23274d;padding:2px 6px;border-radius:6px;border:1px solid #555;">D</kbd> for Dere
+          </span>
+        </div>
+      </div>
+
+      <!-- Step B: Active Card Stage -->
+      <div id="activeCardStage" style="display: none;">
+        <div class="pop-card card-enter" id="activePopCard">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;" id="cardBadgesRow"></div>
+            <button class="btn btn--sm" id="rerollPromptBtn" type="button" title="Draw another prompt">
+              ↻ Swap Prompt
+            </button>
+          </div>
+
+          <!-- Dere Archetype Header (shown on Dere cards) -->
+          <div id="dereArchetypeSection" style="display: none;">
+            <div class="archetype-banner" id="archetypeBanner">
+              <div>
+                <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.82;">
+                  Active Dere Archetype
+                </div>
+                <div class="archetype-name" id="archetypeTitle">TSUNDERE</div>
+              </div>
+              <div id="archetypeVibes"></div>
+            </div>
+            <div class="quote-bubble" id="archetypeCatchphrase">
+              "I-it's not like I saved this for you or anything! Baka!"
+            </div>
+          </div>
+
+          <!-- Scenario / Truth Prompt -->
+          <div class="prompt-box">
+            <div style="font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 6px;" id="promptLabel">
+              SCENARIO PROMPT
+            </div>
+            <p class="prompt-text" id="activePromptText"></p>
+          </div>
+
+          <!-- Timer Widget (shown on Dere cards) -->
+          <div class="timer-bar" id="dereTimerSection" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div>
+                <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft-light);">
+                  Character Timer
+                </div>
+                <div class="timer-readout" id="timerDisplay">00:30</div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button class="btn btn--sm btn--mint" id="toggleTimerBtn" type="button">Start</button>
+              <button class="btn btn--sm btn--ghost-dark" id="resetTimerBtn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <!-- Resolution & Next Turn Controls -->
+          <div class="resolution-bar">
+            <div class="resolution-group">
+              <button class="btn btn--mint" id="nailedItBtn" type="button">
+                ★ Nailed It (<span id="nailedPtsLabel">+2</span> pts)
+              </button>
+              <button class="btn btn--coral" id="brokeCharBtn" type="button">
+                ✕ Broke / Skipped (+0)
+              </button>
+            </div>
+
+            <button class="btn btn--amber" id="nextTurnBtn" type="button">
+              Next Turn →
+            </button>
+          </div>
+        </div>
+
+        <!-- Chaos / Action Cards Dock -->
+        <div class="chaos-dock" id="chaosDock">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="tag-pill tag-pill--coral">Chaos Deck</span>
+              <span style="font-weight: 800; font-size: 0.92rem;">Trigger a Mid-Round Twist</span>
+            </div>
+            <span class="muted-note" style="font-size: 0.78rem;" id="chaosStatusNote">
+              1 Chaos card per round — make it count!
+            </span>
+          </div>
+
+          <div class="chaos-grid">
+            <button class="chaos-card-btn" data-chaos="switch-up" type="button">
+              <div class="chaos-card-title" style="color: var(--violet-dark);">⚡ SWITCH-UP</div>
+              <div class="chaos-card-desc">Pivot mid-round into a brand-new Dere archetype!</div>
+            </button>
+
+            <button class="chaos-card-btn" data-chaos="pass-dere" type="button">
+              <div class="chaos-card-title" style="color: var(--coral-dark);">👉 PASS THE DERE</div>
+              <div class="chaos-card-desc">Shove the active Dere spotlight onto another player!</div>
+            </button>
+
+            <button class="chaos-card-btn" data-chaos="no-filter" type="button">
+              <div class="chaos-card-title" style="color: var(--cyan-dark);">🔥 NO FILTER</div>
+              <div class="chaos-card-desc">Rip off the Dere shield and force a straight Truth!</div>
+            </button>
+
+            <button class="chaos-card-btn" data-chaos="double-down" type="button">
+              <div class="chaos-card-title" style="color: var(--amber-dark);">💎 DOUBLE DOWN</div>
+              <div class="chaos-card-desc">Doubles this round's reward if nailed (+4 pts)!</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: ADD CUSTOM CARDS (ARCHETYPE, DERE PROMPT, OR TRUTH)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="customModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-panel">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+        <h2 class="display-title" id="customModalTitle" style="font-size: 1.9rem; margin: 0;">
+          Add Custom Card
+        </h2>
+        <button class="btn btn--sm btn--ghost-dark" id="closeCustomModalBtn" type="button">✕ Close</button>
+      </div>
+
+      <p class="muted-note" style="margin: 0 0 14px;">
+        Inject your own inside jokes, spicy Truths, or custom Dere archetypes directly into the active deck.
+      </p>
+
+      <div style="margin-bottom: 12px;">
+        <label for="customCardType" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+          Card Type
+        </label>
+        <select id="customCardType" class="input-pop">
+          <option value="truth">Truth Question</option>
+          <option value="dere-prompt">Dere Scenario Prompt</option>
+          <option value="archetype">New Dere Archetype</option>
+        </select>
+      </div>
+
+      <!-- Truth or Dere Prompt Fields -->
+      <div id="customPromptFields">
+        <div id="customDereArchetypeSelectWrap" style="display: none; margin-bottom: 12px;">
+          <label for="customTargetArchetype" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+            Target Dere Archetype
+          </label>
+          <select id="customTargetArchetype" class="input-pop"></select>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="customPromptTextarea" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+            Question or Scenario
+          </label>
+          <textarea id="customPromptTextarea" class="input-pop" placeholder="e.g., Pretend you're whispering secrets at 2 AM about why you locked everyone out of the group chat..."></textarea>
+        </div>
+      </div>
+
+      <!-- New Archetype Fields -->
+      <div id="customArchetypeFields" style="display: none;">
+        <div style="margin-bottom: 12px;">
+          <label for="customArchName" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+            Archetype Name
+          </label>
+          <input id="customArchName" type="text" class="input-pop" placeholder="e.g., MEGANE-DERE or SLEEPYDERE" />
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label for="customArchVibe" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+            Vibe Tags (comma separated)
+          </label>
+          <input id="customArchVibe" type="text" class="input-pop" placeholder="e.g., half-asleep, blunt, cozy" />
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label for="customArchQuote" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+            Signature Catchphrase
+          </label>
+          <input id="customArchQuote" type="text" class="input-pop" placeholder="e.g., 'Five more minutes... or I'm napping on your shoulder.'" />
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label for="customArchStarterPrompt" style="display: block; font-weight: 800; font-size: 0.85rem; margin-bottom: 6px;">
+            Starter Scenario Prompt
+          </label>
+          <textarea id="customArchStarterPrompt" class="input-pop" placeholder="e.g., React to someone waking you up right before the climax of a movie."></textarea>
+        </div>
+      </div>
+
+      <button class="btn btn--mint" id="saveCustomCardBtn" type="button" style="width: 100%;">
+        Save to Deck
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: HOW TO PLAY & CHAOS GUIDE
+       ====================================================================== -->
+  <div class="modal-backdrop" id="rulesModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-panel">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+        <h2 class="display-title" id="rulesModalTitle" style="font-size: 1.9rem; margin: 0;">
+          How Truth Or Dere Works
+        </h2>
+        <button class="btn btn--sm btn--ghost-dark" id="closeRulesModalBtn" type="button">✕ Close</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="background: #1f2244; padding: 14px; border-radius: var(--radius-md); border: 2.5px solid var(--ink-dark);">
+          <strong style="color: var(--amber);">1. TRUTH (No Persona Shield)</strong>
+          <p class="muted-note" style="margin: 4px 0 0;">
+            Answer honestly, playfully, or boldly without deflecting into a funny voice.
+          </p>
+        </div>
+
+        <div style="background: #1f2244; padding: 14px; border-radius: var(--radius-md); border: 2.5px solid var(--ink-dark);">
+          <strong style="color: var(--coral);">2. DERE (Full Character Commit)</strong>
+          <p class="muted-note" style="margin: 4px 0 0;">
+            You get a <strong>Dere Archetype</strong> + <strong>Scenario Prompt</strong> + countdown timer. Deliver your lines in character until the table says you nailed it or you crack!
+          </p>
+        </div>
+
+        <div style="background: #1f2244; padding: 14px; border-radius: var(--radius-md); border: 2.5px solid var(--ink-dark);">
+          <strong style="color: var(--cyan);">3. CHAOS CARDS (Exploding Kittens Twist)</strong>
+          <p class="muted-note" style="margin: 4px 0 0;">
+            Trigger <strong>Switch-Up</strong> to flip archetypes mid-turn, <strong>Pass the Dere</strong> to dump the hot seat onto someone else, <strong>No Filter</strong> to force a Truth, or <strong>Double Down</strong> for 2x points.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       GAME ENGINE & DATA
+       ====================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* --------------------------------------------------------------------
+         1. SEED DECK DATA (ARCHETYPES, DERE PROMPTS & TRUTHS)
+         -------------------------------------------------------------------- */
+      const PRESET_NAMES = [
+        "Mochi", "Kuro", "Zuzu", "Pip", "Nova", "Kenji", "Sora", "Toby", "Rina", "Jax"
+      ];
+
+      const INITIAL_ARCHETYPES = [
+        {
+          id: "tsundere",
+          name: "TSUNDERE",
+          accent: "#ff3b6b",
+          textColor: "#ffffff",
+          vibes: ["Biting & Defensive", "Secretly Soft", "Easily Flustered"],
+          catchphrase: "\"I-it's not like I saved this for you or anything! Don't get the wrong idea, idiot!\"",
+          prompts: [
+            "Admit you saved the very last bite of the best snack for someone in the room—while acting like you couldn't care less.",
+            "React to someone complimenting your hair or outfit by insulting their taste first, then muttering thanks.",
+            "Someone asks if you're mad at them. Deny it aggressively for 15 seconds while slowly getting softer.",
+            "Confess that you practiced a joke or comeback in the mirror earlier, blaming it on 'research'."
+          ]
+        },
+        {
+          id: "kuudere",
+          name: "KUUDERE",
+          accent: "#00e5ff",
+          textColor: "#111322",
+          vibes: ["Deadpan & Cool", "Low Emotion", "Quietly Devoted"],
+          catchphrase: "\"...Your heart rate increased. Statistically, that means you're overthinking.\"",
+          prompts: [
+            "Deliver a dramatic, high-stakes warning about someone's terrible life choices in a completely flat, calm voice.",
+            "Compliment someone's vibe using as few emotional words as possible, then look away immediately.",
+            "Someone drops their drink or phone—react with calm analytical precision like a seasoned bodyguard.",
+            "Explain why you always sit in the same spot so you have 'optimal tactical awareness' of the room."
+          ]
+        },
+        {
+          id: "yandere",
+          name: "YANDERE",
+          accent: "#9d4edd",
+          textColor: "#ffffff",
+          vibes: ["Sweet & Intense", "Overprotective", "Eerily Calm"],
+          catchphrase: "\"You don't need anyone else to understand you... I already know every single detail.\"",
+          prompts: [
+            "Ask someone casually who they were laughing with earlier, keeping your smile gentle while your tone stays razor-sharp.",
+            "Explain why weekend plans should exclusively involve the two of you—for their own peace and safety.",
+            "React to someone saying they're 'taking a break' from their phone or chat by promising to wait right here.",
+            "Insist that memorizing their favorite snacks and sleep schedule is just 'being thoughtful.'"
+          ]
+        },
+        {
+          id: "dandere",
+          name: "DANDERE",
+          accent: "#00f59b",
+          textColor: "#111322",
+          vibes: ["Shy & Whisper-Soft", "Gentle Soul", "Warms Up Slowly"],
+          catchphrase: "\"U-um... sorry for existing near you... I brought tea if you're not busy...\"",
+          prompts: [
+            "Ask someone if they want to team up or sit next to you, sounding nervous at first and slightly braver at the end.",
+            "Try to tell a funny story, pause halfway because you're shy, and finish it anyway in a tiny voice.",
+            "Apologize politely to an inanimate object (like a chair or mug) that got bumped during the round.",
+            "Share a secret talent or weird hobby like you're offering a fragile glass treasure."
+          ]
+        },
+        {
+          id: "deredere",
+          name: "DEREDERE",
+          accent: "#ffd000",
+          textColor: "#111322",
+          vibes: ["100% Sunshine", "Bubbly & Loud", "Hyped About Everything"],
+          catchphrase: "\"WOOAAH! Today is literally the best day ever because you showed up!!\"",
+          prompts: [
+            "React to someone sneezing or stretching as if it's a championship-winning athletic feat.",
+            "Hype up the person on your left like they just invented sliced bread and golden retrievers.",
+            "Describe a boring errand (like doing laundry or buying socks) as an epic, joyful adventure.",
+            "Cheer wildly for someone who just did something completely ordinary, like opening a bottle."
+          ]
+        },
+        {
+          id: "himedere",
+          name: "HIMEDERE",
+          accent: "#ff7b00",
+          textColor: "#111322",
+          vibes: ["Royal Entitlement", "Regal & Dramatic", "Expects Tribute"],
+          catchphrase: "\"Bow before the throne and fetch my refreshment—your presence is officially tolerated.\"",
+          prompts: [
+            "Command someone to fan you, fetch water, or hold your imaginary crown while treating them like royal retainers.",
+            "Critique a mundane snack or drink as if you are a high-society monarch sampling palace cuisine.",
+            "Grant the group a 'royal decree' changing a ridiculous household or hangout rule immediately.",
+            "Act deeply offended that nobody announced your arrival with a trumpet fanfare."
+          ]
+        },
+        {
+          id: "bakadere",
+          name: "BAKADERE",
+          accent: "#ff5ca8",
+          textColor: "#111322",
+          vibes: ["Lovable Goofball", "Zero Braincells", "Confidently Wrong"],
+          catchphrase: "\"Aha! I totally meant to do that! Physics just works weird today!\"",
+          prompts: [
+            "Give a completely wrong, overconfident explanation of how magnets, Wi-Fi, or birds work.",
+            "Act like you just solved a massive mystery that turns out to be something blindingly obvious.",
+            "Try to sound super smart and strategic while immediately forgetting what point you were making."
+          ]
+        },
+        {
+          id: "ojousama",
+          name: "OJOUSAMA",
+          accent: "#5e60ce",
+          textColor: "#ffffff",
+          vibes: ["Posh & Dramatic", "Laughs 'OHOHO!'", "Over-the-Top Elegance"],
+          catchphrase: "\"OHOHOHO! How delightfully dramatic of you to ask such a thing!\"",
+          prompts: [
+            "Deliver an 'OHOHOHO!' laugh after a tiny inconvenience, then act like you're hosting a high-tea scandal.",
+            "Treat a cheap takeout meal or tap water like a five-course gala at a private estate.",
+            "Offer dramatic, overly fancy advice about someone's love life or group chat drama."
+          ]
+        }
+      ];
+
+      const INITIAL_TRUTHS = [
+        "What is the most chaotic thing you've ever done purely because you were bored?",
+        "Which habit of yours would look funniest if caught on a security camera?",
+        "What's a popular trend, movie, or food you secretly think is mid?",
+        "Who in this room (or in your contacts) replies the fastest, and who disappears for days?",
+        "What is a minor lie you tell way too casually just to avoid explaining yourself?",
+        "What's the most dramatic overreaction you've had over something tiny this month?",
+        "If everyone could see your last 5 searched phrases or tabs, what would need the most context?",
+        "What is one thing you pretend to understand completely, even when you're winging it?",
+        "Who here would survive longest in a weird survival game, and who would panic first?",
+        "What's an embarrassing song, show, or phase you refuse to disown?"
+      ];
+
+      /* --------------------------------------------------------------------
+         2. APPLICATION STATE
+         -------------------------------------------------------------------- */
+      const state = {
+        mode: "party", // 'party' | 'duo' | 'solo'
+        players: [
+          { name: "Player 1", score: 0 },
+          { name: "Player 2", score: 0 },
+          { name: "Player 3", score: 0 }
+        ],
+        chaosEnabled: true,
+        timerDuration: 30,
+        round: 1,
+        activePlayerIndex: 0,
+        archetypes: JSON.parse(JSON.stringify(INITIAL_ARCHETYPES)),
+        truths: [...INITIAL_TRUTHS],
+
+        // Current turn card state
+        currentCard: null, // { kind: 'truth' | 'dere', archetypeId?: string, prompt: string, doubleDown: boolean }
+        chaosUsedThisRound: false,
+
+        // Timer state
+        timerRemaining: 30,
+        timerRunning: false,
+        timerIntervalId: null
+      };
+
+      /* --------------------------------------------------------------------
+         3. DOM REFERENCES
+         -------------------------------------------------------------------- */
+      const els = {
+        setupScreen: document.getElementById("setupScreen"),
+        gameScreen: document.getElementById("gameScreen"),
+        playerList: document.getElementById("playerList"),
+        playerRosterContainer: document.getElementById("playerRosterContainer"),
+        addPlayerBtn: document.getElementById("addPlayerBtn"),
+        shuffleNamesBtn: document.getElementById("shuffleNamesBtn"),
+        chaosToggleInput: document.getElementById("chaosToggleInput"),
+        timerSecondsSelect: document.getElementById("timerSecondsSelect"),
+        startGameBtn: document.getElementById("startGameBtn"),
+        archetypePreviewList: document.getElementById("archetypePreviewList"),
+
+        roundCounterBadge: document.getElementById("roundCounterBadge"),
+        activePlayerLabel: document.getElementById("activePlayerLabel"),
+        scoreboardChips: document.getElementById("scoreboardChips"),
+        choiceStage: document.getElementById("choiceStage"),
+        choicePlayerName: document.getElementById("choicePlayerName"),
+        pickTruthBtn: document.getElementById("pickTruthBtn"),
+        pickDereBtn: document.getElementById("pickDereBtn"),
+
+        activeCardStage: document.getElementById("activeCardStage"),
+        activePopCard: document.getElementById("activePopCard"),
+        cardBadgesRow: document.getElementById("cardBadgesRow"),
+        rerollPromptBtn: document.getElementById("rerollPromptBtn"),
+        dereArchetypeSection: document.getElementById("dereArchetypeSection"),
+        archetypeBanner: document.getElementById("archetypeBanner"),
+        archetypeTitle: document.getElementById("archetypeTitle"),
+        archetypeVibes: document.getElementById("archetypeVibes"),
+        archetypeCatchphrase: document.getElementById("archetypeCatchphrase"),
+        promptLabel: document.getElementById("promptLabel"),
+        activePromptText: document.getElementById("activePromptText"),
+
+        dereTimerSection: document.getElementById("dereTimerSection"),
+        timerDisplay: document.getElementById("timerDisplay"),
+        toggleTimerBtn: document.getElementById("toggleTimerBtn"),
+        resetTimerBtn: document.getElementById("resetTimerBtn"),
+
+        nailedItBtn: document.getElementById("nailedItBtn"),
+        nailedPtsLabel: document.getElementById("nailedPtsLabel"),
+        brokeCharBtn: document.getElementById("brokeCharBtn"),
+        nextTurnBtn: document.getElementById("nextTurnBtn"),
+
+        chaosDock: document.getElementById("chaosDock"),
+        chaosStatusNote: document.getElementById("chaosStatusNote"),
+        chaosButtons: Array.from(document.querySelectorAll(".chaos-card-btn")),
+
+        // Modals
+        openCustomModalBtn: document.getElementById("openCustomModalBtn"),
+        closeCustomModalBtn: document.getElementById("closeCustomModalBtn"),
+        customModalBackdrop: document.getElementById("customModalBackdrop"),
+        customCardType: document.getElementById("customCardType"),
+        customPromptFields: document.getElementById("customPromptFields"),
+        customDereArchetypeSelectWrap: document.getElementById("customDereArchetypeSelectWrap"),
+        customTargetArchetype: document.getElementById("customTargetArchetype"),
+        customPromptTextarea: document.getElementById("customPromptTextarea"),
+        customArchetypeFields: document.getElementById("customArchetypeFields"),
+        customArchName: document.getElementById("customArchName"),
+        customArchVibe: document.getElementById("customArchVibe"),
+        customArchQuote: document.getElementById("customArchQuote"),
+        customArchStarterPrompt: document.getElementById("customArchStarterPrompt"),
+        saveCustomCardBtn: document.getElementById("saveCustomCardBtn"),
+
+        openRulesModalBtn: document.getElementById("openRulesModalBtn"),
+        closeRulesModalBtn: document.getElementById("closeRulesModalBtn"),
+        rulesModalBackdrop: document.getElementById("rulesModalBackdrop"),
+
+        setupScreenBtn: document.getElementById("setupScreenBtn"),
+        logoHomeBtn: document.getElementById("logoHomeBtn"),
+        toastBanner: document.getElementById("toastBanner")
+      };
+
+      /* --------------------------------------------------------------------
+         4. UTILITY & TOAST HELPERS
+         -------------------------------------------------------------------- */
+      let toastTimeoutId = null;
+      function showToast(message) {
+        els.toastBanner.textContent = message;
+        els.toastBanner.classList.add("is-visible");
+        clearTimeout(toastTimeoutId);
+        toastTimeoutId = setTimeout(() => {
+          els.toastBanner.classList.remove("is-visible");
+        }, 2600);
+      }
+
+      function pickRandomItem(arr, excludeValue) {
+        if (!Array.isArray(arr) || arr.length === 0) return null;
+        if (arr.length === 1) return arr[0];
+        const filtered = arr.filter((item) => item !== excludeValue);
+        const pool = filtered.length > 0 ? filtered : arr;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* --------------------------------------------------------------------
+         5. SETUP SCREEN RENDERING & INTERACTIONS
+         -------------------------------------------------------------------- */
+      function setMode(newMode) {
+        state.mode = newMode;
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.mode === newMode);
+        });
+
+        if (newMode === "solo") {
+          state.players = [{ name: state.players[0]?.name || "Solo Player", score: 0 }];
+        } else if (newMode === "duo") {
+          state.players = [
+            { name: state.players[0]?.name || "Player 1", score: 0 },
+            { name: state.players[1]?.name || "Player 2", score: 0 }
+          ];
+        } else if (state.players.length < 2) {
+          state.players = [
+            { name: "Player 1", score: 0 },
+            { name: "Player 2", score: 0 },
+            { name: "Player 3", score: 0 }
+          ];
+        }
+        renderPlayerInputs();
+      }
+
+      function renderPlayerInputs() {
+        els.playerList.innerHTML = "";
+        state.players.forEach((player, idx) => {
+          const row = document.createElement("div");
+          row.className = "player-row";
+
+          const numBadge = document.createElement("div");
+          numBadge.className = "player-badge-num";
+          numBadge.textContent = String(idx + 1);
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.className = "input-pop";
+          input.value = player.name;
+          input.maxLength = 22;
+          input.setAttribute("aria-label", `Player ${idx + 1} name`);
+          input.addEventListener("input", (e) => {
+            state.players[idx].name = e.target.value;
+          });
+
+          row.appendChild(numBadge);
+          row.appendChild(input);
+
+          if (state.mode === "party" && state.players.length > 2) {
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.className = "btn btn--sm btn--ghost-dark";
+            removeBtn.textContent = "✕";
+            removeBtn.title = "Remove player";
+            removeBtn.addEventListener("click", () => {
+              state.players.splice(idx, 1);
+              renderPlayerInputs();
+            });
+            row.appendChild(removeBtn);
+          }
+
+          els.playerList.appendChild(row);
+        });
+
+        els.addPlayerBtn.style.display = state.mode === "party" && state.players.length < 8 ? "inline-flex" : "none";
+      }
+
+      function renderArchetypePreview() {
+        els.archetypePreviewList.innerHTML = "";
+        state.archetypes.forEach((arch) => {
+          const card = document.createElement("div");
+          card.style.cssText = `
+            background: #1f2244;
+            border: 3px solid var(--ink-dark);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            box-shadow: 3px 3px 0 var(--ink-dark);
+          `;
+
+          const top = document.createElement("div");
+          top.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;";
+
+          const title = document.createElement("span");
+          title.className = "display-title";
+          title.style.cssText = `font-size: 1.4rem; color: ${arch.accent};`;
+          title.textContent = arch.name;
+
+          const countTag = document.createElement("span");
+          countTag.style.cssText = "font-size: 0.72rem; font-weight: 800; color: var(--ink-soft-light);";
+          countTag.textContent = `${arch.prompts.length} prompts`;
+
+          top.appendChild(title);
+          top.appendChild(countTag);
+
+          const quote = document.createElement("div");
+          quote.style.cssText = "font-size: 0.82rem; font-style: italic; color: var(--ink-light); opacity: 0.92;";
+          quote.textContent = arch.catchphrase;
+
+          card.appendChild(top);
+          card.appendChild(quote);
+          els.archetypePreviewList.appendChild(card);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         6. GAME LOOP, TIMER & CARD DRAWING
+         -------------------------------------------------------------------- */
+      function stopTimer() {
+        state.timerRunning = false;
+        if (state.timerIntervalId) {
+          clearInterval(state.timerIntervalId);
+          state.timerIntervalId = null;
+        }
+        els.toggleTimerBtn.textContent = "Start";
+      }
+
+      function resetTimer(autoStart = false) {
+        stopTimer();
+        state.timerRemaining = state.timerDuration;
+        updateTimerDisplay();
+        if (autoStart) {
+          startTimer();
+        }
+      }
+
+      function startTimer() {
+        if (state.timerRunning) return;
+        if (state.timerRemaining <= 0) {
+          state.timerRemaining = state.timerDuration;
+        }
+        state.timerRunning = true;
+        els.toggleTimerBtn.textContent = "Pause";
+
+        state.timerIntervalId = setInterval(() => {
+          state.timerRemaining -= 1;
+          updateTimerDisplay();
+
+          if (state.timerRemaining <= 0) {
+            state.timerRemaining = 0;
+            updateTimerDisplay();
+            stopTimer();
+            showToast("⏰ Time's up! Did they stick the landing?");
+          }
+        }, 1000);
+      }
+
+      function updateTimerDisplay() {
+        const mins = Math.floor(state.timerRemaining / 60);
+        const secs = state.timerRemaining % 60;
+        els.timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        els.timerDisplay.classList.toggle("is-urgent", state.timerRemaining <= 7 && state.timerRemaining > 0);
+      }
+
+      function getActivePlayer() {
+        if (!state.players.length) {
+          return { name: "Player 1", score: 0 };
+        }
+        return state.players[state.activePlayerIndex % state.players.length];
+      }
+
+      function startGame() {
+        state.chaosEnabled = els.chaosToggleInput.checked;
+        state.timerDuration = Number(els.timerSecondsSelect.value) || 30;
+        state.players = state.players.map((p, idx) => ({
+          name: (p.name || "").trim() || `Player ${idx + 1}`,
+          score: 0
+        }));
+        state.round = 1;
+        state.activePlayerIndex = 0;
+        state.currentCard = null;
+        state.chaosUsedThisRound = false;
+
+        els.setupScreen.style.display = "none";
+        els.gameScreen.style.display = "block";
+        showChoiceStage();
+        renderHud();
+        showToast(`Game on! ${getActivePlayer().name} is up first.`);
+      }
+
+      function returnToSetup() {
+        stopTimer();
+        els.gameScreen.style.display = "none";
+        els.setupScreen.style.display = "grid";
+        renderArchetypePreview();
+      }
+
+      function renderHud() {
+        const active = getActivePlayer();
+        els.roundCounterBadge.textContent = `ROUND ${state.round}`;
+        els.activePlayerLabel.textContent = active.name;
+        els.choicePlayerName.textContent = active.name;
+
+        els.scoreboardChips.innerHTML = "";
+        state.players.forEach((p, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "score-chip" + (idx === state.activePlayerIndex ? " is-active" : "");
+
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = p.name;
+
+          const ptsSpan = document.createElement("span");
+          ptsSpan.className = "score-chip__pts";
+          ptsSpan.textContent = `${p.score} pts`;
+
+          chip.appendChild(nameSpan);
+          chip.appendChild(ptsSpan);
+          els.scoreboardChips.appendChild(chip);
+        });
+      }
+
+      function showChoiceStage() {
+        stopTimer();
+        state.currentCard = null;
+        els.activeCardStage.style.display = "none";
+        els.choiceStage.style.display = "block";
+        renderHud();
+      }
+
+      function drawTruthCard(keepDoubleDown = false) {
+        const prevPrompt = state.currentCard?.kind === "truth" ? state.currentCard.prompt : null;
+        const prompt = pickRandomItem(state.truths, prevPrompt) || "What's your biggest guilty pleasure?";
+
+        state.currentCard = {
+          kind: "truth",
+          prompt,
+          doubleDown: keepDoubleDown
+        };
+        renderActiveCard(false);
+      }
+
+      function drawDereCard(forceDifferentArchetypeId = null, keepDoubleDown = false) {
+        let arch;
+        if (forceDifferentArchetypeId) {
+          const candidates = state.archetypes.filter((a) => a.id !== forceDifferentArchetypeId);
+          arch = pickRandomItem(candidates.length ? candidates : state.archetypes);
+        } else {
+          const prevId = state.currentCard?.kind === "dere" ? state.currentCard.archetypeId : null;
+          arch = pickRandomItem(state.archetypes.filter((a) => a.id !== prevId)) || state.archetypes[0];
+        }
+
+        const prevPrompt = state.currentCard?.kind === "dere" ? state.currentCard.prompt : null;
+        const prompt = pickRandomItem(arch.prompts, prevPrompt) || "Stay in character until the timer hits zero.";
+
+        state.currentCard = {
+          kind: "dere",
+          archetypeId: arch.id,
+          prompt,
+          doubleDown: keepDoubleDown
+        };
+        renderActiveCard(true);
+      }
+
+      function renderActiveCard(isChaosTrigger = false) {
+        const card = state.currentCard;
+        if (!card) return;
+
+        els.choiceStage.style.display = "none";
+        els.activeCardStage.style.display = "block";
+
+        // Re-trigger entrance or chaos animation cleanly
+        els.activePopCard.classList.remove("card-enter", "chaos-pop");
+        void els.activePopCard.offsetWidth;
+        els.activePopCard.classList.add(isChaosTrigger ? "chaos-pop" : "card-enter");
+
+        // Badges row
+        const ptsReward = card.doubleDown ? 4 : 2;
+        els.nailedPtsLabel.textContent = `+${ptsReward}`;
+
+        let badgesHtml = "";
+        if (card.kind === "truth") {
+          badgesHtml += `<span class="tag-pill tag-pill--amber">TRUTH • NO SHIELD</span>`;
+        } else {
+          badgesHtml += `<span class="tag-pill tag-pill--coral">DERE • IN CHARACTER</span>`;
+        }
+        if (card.doubleDown) {
+          badgesHtml += `<span class="tag-pill tag-pill--mint">💎 DOUBLE DOWN (2X PTS)</span>`;
+        }
+        els.cardBadgesRow.innerHTML = badgesHtml;
+
+        if (card.kind === "dere") {
+          const arch = state.archetypes.find((a) => a.id === card.archetypeId) || state.archetypes[0];
+          els.dereArchetypeSection.style.display = "block";
+          els.archetypeBanner.style.background = arch.accent;
+          els.archetypeBanner.style.color = arch.textColor;
+          els.archetypeTitle.textContent = arch.name;
+          els.archetypeVibes.innerHTML = arch.vibes
+            .map((v) => `<span class="vibe-chip">${escapeHtml(v)}</span>`)
+            .join("");
+          els.archetypeCatchphrase.textContent = arch.catchphrase;
+          els.promptLabel.textContent = "DERE SCENARIO PROMPT";
+          els.dereTimerSection.style.display = "flex";
+          resetTimer(false);
+        } else {
+          stopTimer();
+          els.dereArchetypeSection.style.display = "none";
+          els.promptLabel.textContent = "HONEST TRUTH QUESTION";
+          els.dereTimerSection.style.display = "none";
+        }
+
+        els.activePromptText.textContent = card.prompt;
+
+        // Chaos deck visibility & state
+        els.chaosDock.style.display = state.chaosEnabled ? "block" : "none";
+        if (state.chaosEnabled) {
+          els.chaosButtons.forEach((btn) => {
+            btn.disabled = state.chaosUsedThisRound;
+          });
+          els.chaosStatusNote.textContent = state.chaosUsedThisRound
+            ? "Chaos card played this round! Finish up or hit Next Turn."
+            : "1 Chaos card per round — make it count!";
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         7. CHAOS / ACTION CARDS LOGIC
+         -------------------------------------------------------------------- */
+      function triggerChaosCard(chaosType) {
+        if (!state.chaosEnabled || !state.currentCard || state.chaosUsedThisRound) return;
+
+        if (chaosType === "switch-up") {
+          if (state.currentCard.kind !== "dere") {
+            showToast("Switch-Up converts this round into a fresh Dere archetype!");
+          }
+          const currentArchId = state.currentCard.kind === "dere" ? state.currentCard.archetypeId : null;
+          const keepDouble = state.currentCard.doubleDown;
+          state.chaosUsedThisRound = true;
+          drawDereCard(currentArchId, keepDouble);
+          showToast("⚡ SWITCH-UP! New Dere archetype locked in!");
+          return;
+        }
+
+        if (chaosType === "pass-dere") {
+          if (state.players.length < 2) {
+            showToast("Add at least 2 players to Pass the Dere!");
+            return;
+          }
+          const nextIdx = (state.activePlayerIndex + 1) % state.players.length;
+          state.activePlayerIndex = nextIdx;
+          if (state.currentCard.kind !== "dere") {
+            drawDereCard(null, state.currentCard.doubleDown);
+          }
+          state.chaosUsedThisRound = true;
+          renderHud();
+          renderActiveCard(true);
+          showToast(`👉 PASS THE DERE! ${getActivePlayer().name} is in the hot seat!`);
+          return;
+        }
+
+        if (chaosType === "no-filter") {
+          const keepDouble = state.currentCard.doubleDown;
+          state.chaosUsedThisRound = true;
+          drawTruthCard(keepDouble);
+          showToast("🔥 NO FILTER! Dere shield dropped — straight Truth time!");
+          return;
+        }
+
+        if (chaosType === "double-down") {
+          state.currentCard.doubleDown = true;
+          state.chaosUsedThisRound = true;
+          renderActiveCard(true);
+          showToast("💎 DOUBLE DOWN! Worth +4 pts if nailed!");
+        }
+      }
+
+      function awardPointsAndAdvance(earnedPoints) {
+        const active = getActivePlayer();
+        if (earnedPoints > 0) {
+          active.score += earnedPoints;
+          showToast(`${active.name} scored +${earnedPoints} pts!`);
+        } else {
+          showToast(`No points this round — onto the next one!`);
+        }
+        advanceTurn();
+      }
+
+      function advanceTurn() {
+        stopTimer();
+        state.round += 1;
+        if (state.players.length > 0) {
+          state.activePlayerIndex = (state.activePlayerIndex + 1) % state.players.length;
+        }
+        state.chaosUsedThisRound = false;
+        showChoiceStage();
+      }
+
+      /* --------------------------------------------------------------------
+         8. CUSTOM CARD MODAL & RULES MODAL
+         -------------------------------------------------------------------- */
+      function populateCustomArchetypeSelect() {
+        els.customTargetArchetype.innerHTML = "";
+        state.archetypes.forEach((arch) => {
+          const opt = document.createElement("option");
+          opt.value = arch.id;
+          opt.textContent = arch.name;
+          els.customTargetArchetype.appendChild(opt);
+        });
+      }
+
+      function openCustomModal() {
+        populateCustomArchetypeSelect();
+        syncCustomModalFields();
+        els.customModalBackdrop.classList.add("is-open");
+      }
+
+      function closeCustomModal() {
+        els.customModalBackdrop.classList.remove("is-open");
+      }
+
+      function syncCustomModalFields() {
+        const type = els.customCardType.value;
+        if (type === "archetype") {
+          els.customPromptFields.style.display = "none";
+          els.customArchetypeFields.style.display = "block";
+        } else {
+          els.customPromptFields.style.display = "block";
+          els.customArchetypeFields.style.display = "none";
+          els.customDereArchetypeSelectWrap.style.display = type === "dere-prompt" ? "block" : "none";
+        }
+      }
+
+      function saveCustomCard() {
+        const type = els.customCardType.value;
+
+        if (type === "truth") {
+          const text = els.customPromptTextarea.value.trim();
+          if (!text) {
+            showToast("Type a Truth question first!");
+            return;
+          }
+          state.truths.unshift(text);
+          els.customPromptTextarea.value = "";
+          closeCustomModal();
+          showToast("Added custom Truth to the deck!");
+          return;
+        }
+
+        if (type === "dere-prompt") {
+          const text = els.customPromptTextarea.value.trim();
+          const archId = els.customTargetArchetype.value;
+          if (!text) {
+            showToast("Type a Dere scenario prompt first!");
+            return;
+          }
+          const arch = state.archetypes.find((a) => a.id === archId);
+          if (arch) {
+            arch.prompts.unshift(text);
+          }
+          els.customPromptTextarea.value = "";
+          closeCustomModal();
+          renderArchetypePreview();
+          showToast(`Added prompt to ${arch ? arch.name : "Dere deck"}!`);
+          return;
+        }
+
+        if (type === "archetype") {
+          const nameRaw = els.customArchName.value.trim();
+          const vibeRaw = els.customArchVibe.value.trim();
+          const quoteRaw = els.customArchQuote.value.trim();
+          const starterRaw = els.customArchStarterPrompt.value.trim();
+
+          if (!nameRaw || !starterRaw) {
+            showToast("Give the archetype a name and at least one prompt!");
+            return;
+          }
+
+          const palette = [
+            { accent: "#00e5ff", textColor: "#111322" },
+            { accent: "#ff3b6b", textColor: "#ffffff" },
+            { accent: "#ffd000", textColor: "#111322" },
+            { accent: "#00f59b", textColor: "#111322" }
+          ];
+          const chosenColor = palette[state.archetypes.length % palette.length];
+          const id = `${nameRaw.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
+          const vibes = vibeRaw
+            ? vibeRaw.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3)
+            : ["Custom Vibe", "Chaotic"];
+
+          state.archetypes.unshift({
+            id,
+            name: nameRaw.toUpperCase(),
+            accent: chosenColor.accent,
+            textColor: chosenColor.textColor,
+            vibes,
+            catchphrase: quoteRaw || `"${nameRaw.toUpperCase()} mode activated!"`,
+            prompts: [starterRaw]
+          });
+
+          els.customArchName.value = "";
+          els.customArchVibe.value = "";
+          els.customArchQuote.value = "";
+          els.customArchStarterPrompt.value = "";
+          closeCustomModal();
+          renderArchetypePreview();
+          showToast(`Created ${nameRaw.toUpperCase()} archetype!`);
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         9. EVENT LISTENERS & KEYBOARD SHORTCUTS
+         -------------------------------------------------------------------- */
+      function bindEvents() {
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => setMode(btn.dataset.mode));
+        });
+
+        els.addPlayerBtn.addEventListener("click", () => {
+          if (state.players.length < 8) {
+            state.players.push({ name: `Player ${state.players.length + 1}`, score: 0 });
+            renderPlayerInputs();
+          }
+        });
+
+        els.shuffleNamesBtn.addEventListener("click", () => {
+          const shuffled = [...PRESET_NAMES].sort(() => Math.random() - 0.5);
+          state.players = state.players.map((p, idx) => ({
+            ...p,
+            name: shuffled[idx % shuffled.length]
+          }));
+          renderPlayerInputs();
+          showToast("Randomized player names!");
+        });
+
+        els.startGameBtn.addEventListener("click", startGame);
+        els.setupScreenBtn.addEventListener("click", returnToSetup);
+        els.logoHomeBtn.addEventListener("click", returnToSetup);
+
+        els.pickTruthBtn.addEventListener("click", () => drawTruthCard(false));
+        els.pickDereBtn.addEventListener("click", () => drawDereCard(null, false));
+
+        els.rerollPromptBtn.addEventListener("click", () => {
+          if (!state.currentCard) return;
+          if (state.currentCard.kind === "truth") {
+            drawTruthCard(state.currentCard.doubleDown);
+          } else {
+            const arch = state.archetypes.find((a) => a.id === state.currentCard.archetypeId) || state.archetypes[0];
+            const nextPrompt = pickRandomItem(arch.prompts, state.currentCard.prompt) || state.currentCard.prompt;
+            state.currentCard.prompt = nextPrompt;
+            renderActiveCard(false);
+          }
+          showToast("Swapped prompt!");
+        });
+
+        els.toggleTimerBtn.addEventListener("click", () => {
+          if (state.timerRunning) {
+            stopTimer();
+          } else {
+            startTimer();
+          }
+        });
+
+        els.resetTimerBtn.addEventListener("click", () => resetTimer(false));
+
+        els.nailedItBtn.addEventListener("click", () => {
+          const pts = state.currentCard?.doubleDown ? 4 : 2;
+          awardPointsAndAdvance(pts);
+        });
+
+        els.brokeCharBtn.addEventListener("click", () => awardPointsAndAdvance(0));
+        els.nextTurnBtn.addEventListener("click", advanceTurn);
+
+        els.chaosButtons.forEach((btn) => {
+          btn.addEventListener("click", () => triggerChaosCard(btn.dataset.chaos));
+        });
+
+        // Modals
+        els.openCustomModalBtn.addEventListener("click", openCustomModal);
+        els.closeCustomModalBtn.addEventListener("click", closeCustomModal);
+        els.customCardType.addEventListener("change", syncCustomModalFields);
+        els.saveCustomCardBtn.addEventListener("click", saveCustomCard);
+        els.customModalBackdrop.addEventListener("click", (e) => {
+          if (e.target === els.customModalBackdrop) closeCustomModal();
+        });
+
+        els.openRulesModalBtn.addEventListener("click", () => {
+          els.rulesModalBackdrop.classList.add("is-open");
+        });
+        els.closeRulesModalBtn.addEventListener("click", () => {
+          els.rulesModalBackdrop.classList.remove("is-open");
+        });
+        els.rulesModalBackdrop.addEventListener("click", (e) => {
+          if (e.target === els.rulesModalBackdrop) {
+            els.rulesModalBackdrop.classList.remove("is-open");
+          }
+        });
+
+        // Keyboard shortcuts for fast play on desktop
+        document.addEventListener("keydown", (e) => {
+          if (els.customModalBackdrop.classList.contains("is-open") || els.rulesModalBackdrop.classList.contains("is-open")) {
+            if (e.key === "Escape") {
+              closeCustomModal();
+              els.rulesModalBackdrop.classList.remove("is-open");
+            }
+            return;
+          }
+          const activeTag = document.activeElement?.tagName;
+          if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+
+          if (els.gameScreen.style.display !== "none" && els.choiceStage.style.display !== "none") {
+            if (e.key.toLowerCase() === "t") drawTruthCard(false);
+            if (e.key.toLowerCase() === "d") drawDereCard(null, false);
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         10. INITIALIZE
+         -------------------------------------------------------------------- */
+      renderPlayerInputs();
+      renderArchetypePreview();
+      updateTimerDisplay();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
